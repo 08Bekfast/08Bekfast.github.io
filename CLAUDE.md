@@ -140,7 +140,25 @@ Elements:
 - [ ] Photos/clips for the NTC board and the CAN node rig.
 - [ ] Any other projects not on the resume.
 - [ ] Whether to link a resume PDF (a copy without the phone number).
+- [ ] "Hardest part" for each project (placeholders in the case studies).
+- [ ] RPS_5V: confirm the specs shown (taken from the schematic's own spec
+  table: 9–12 VAC in, 5.0 V ±4 %, 1 A max) and any measured results.
+  Note: 670µ in the BOM is the inductor L1, not a capacitor.
 
 ## Decisions log
 - 2026-12-06: Direction "Summit System" chosen (retro Mac + altitude).
   Photos on Flickr, embedded. Plain HTML/CSS/JS on GitHub Pages.
+- 2026-12-06: v1 built and pushed. Structure: `index.html`,
+  `assets/css/site.css`, `assets/js/site.js`, data in `data/photos.json`
+  (Flickr: fill `flickr.apiKey` + `flickr.albumId` and the gallery switches
+  over automatically) and `data/treks.json`. Fonts self-hosted from
+  @fontsource: Pixelify Sans (UI/headings) + Atkinson Hyperlegible (body),
+  OFL licences in `assets/fonts/`. Images: full `*.webp` + pre-generated
+  1-bit `*-1bit.png` (ImageMagick Floyd–Steinberg) swapped in on scroll.
+  Camp altitudes (decorative): Base 3,400 → Camp I 4,200 → II 4,900 →
+  III (Photos) 5,400 → IV (Treks) 5,800 → Summit (Contact) 6,100 m; edit
+  `data-alt` on each section and the profile labels together.
+  Sound is off by default (speaker toggle in the menu bar, remembered).
+  Easter eggs: ▲ menu "About This Site"; clicking the altimeter; Konami
+  code or typing "1bit" toggles a pure 1-bit mode.
+  Placeholders are marked with ✎ (search "PLACEHOLDER" in index.html).

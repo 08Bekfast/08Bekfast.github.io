@@ -1,0 +1,12 @@
+{
+  "_readme": "Photo gallery config. To use Flickr: paste the album (photoset) id from the album URL, e.g. flickr.com/photos/<user>/albums/<albumId>, plus a free Flickr API key. Leave them empty to use the 'photos' list below; if that is empty too, placeholder frames are shown.",
+  "flickr": {
+    "apiKey": "",
+    "albumId": "",
+    "userId": ""
+  },
+  "placeholderCount": 8,
+  "photos": [
+    { "src": "", "thumb": "", "title": "Example: replace or remove", "link": "" }
+  ]
+}

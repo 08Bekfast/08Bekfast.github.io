@@ -1,0 +1,8 @@
+{
+  "_readme": "One entry per trek. maxAltitude in metres (number). photo is optional (a path like assets/img/treks/name.webp or a Flickr image URL); without one a contour map is drawn. Remove \"placeholder\": true once real data is in.",
+  "treks": [
+    { "name": "Trek name (pending)", "maxAltitude": null, "year": "Year", "region": "", "photo": "", "note": "", "placeholder": true },
+    { "name": "Trek name (pending)", "maxAltitude": null, "year": "Year", "region": "", "photo": "", "note": "", "placeholder": true },
+    { "name": "Trek name (pending)", "maxAltitude": null, "year": "Year", "region": "", "photo": "", "note": "", "placeholder": true }
+  ]
+}

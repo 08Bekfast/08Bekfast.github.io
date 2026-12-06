@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SB Karthik · Embedded systems & PCB design</title>
+<meta name="description" content="SB Karthik: ECE undergrad at RV College of Engineering, Bengaluru. Battery electronics for a Formula Student EV, STM32 firmware, PCB design, event photography and high-altitude treks.">
+<meta name="theme-color" content="#dcdcd6">
+<meta property="og:title" content="SB Karthik · Embedded systems & PCB design">
+<meta property="og:description" content="Battery electronics for a Formula Student EV, STM32 + CAN, PCB design. ECE @ RVCE.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://08bekfast.github.io/">
+<meta property="og:image" content="https://08bekfast.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ MENU BAR (the navigation) ============ -->
+<header class="menubar" role="banner">
+  <div class="menubar-left">
+    <button class="peak-menu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="about-site" title="About this site">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><path d="M8 2h1v1h1v2h1v2h1v2h1v2h1v2h1v2H1v-2h1v-2h1V9h1V7h1V5h1V3h1V2Z" fill="currentColor"/><path d="M8 3h1v2h1v1H9v1H8V6H7V5h1Z" fill="var(--paper)"/></svg>
+      <span class="sr-only">About this site</span>
+    </button>
+    <nav aria-label="Sections">
+      <ul class="menu">
+        <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#photos" data-nav="photos" data-shutter>Photos</a></li>
+        <li><a href="#treks" data-nav="treks">Treks</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="menubar-right">
+    <button class="sound" type="button" aria-pressed="false" title="Sound effects">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 6h3l4-3v10l-4-3H2Z" fill="currentColor"/><g class="waves" fill="currentColor"><path d="M11 6h1v4h-1z"/><path d="M13 4h1v8h-1z"/></g><g class="mute" fill="currentColor"><path d="M11 5h1v1h-1zM12 6h1v1h-1zM13 7h1v1h-1zM14 8h1v1h-1zM12 9h1v1h-1zM11 10h1v1h-1zM14 5h1v1h-1zM13 6h1v1h-1zM12 8h1v1h-1zM14 10h1v1h-1z"/></g></svg>
+      <span class="sr-only">Sound effects</span>
+    </button>
+    <button class="altimeter" type="button" title="Current altitude"><span aria-hidden="true">▲</span> <span class="alt-val">3,400</span><span class="unit"> m</span><span class="sr-only"> (decorative altitude readout)</span></button>
+  </div>
+  <div class="dropdown" id="about-site" hidden>
+    <p class="dropdown-title">About This Site</p>
+    <p>Hand-built in plain HTML, CSS and JavaScript. No framework, no trackers.</p>
+    <p>Type faces: Pixelify Sans &amp; Atkinson Hyperlegible (both open licence).</p>
+    <p class="dim">Tip: curious people try old cheat codes.</p>
+  </div>
+</header>
+
+<!-- ============ ELEVATION PROFILE (scroll position) ============ -->
+<nav class="profile" aria-label="Elevation profile">
+  <svg class="ridge" viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true"><path d="M40 400 L40 0 L30 0 L26 30 L31 60 L22 110 L27 150 L18 200 L24 240 L14 290 L20 330 L10 400 Z"/></svg>
+  <div class="profile-track" aria-hidden="true"><span class="climber"></span></div>
+  <ol>
+    <li><a href="#contact" data-camp="contact"><b>Summit</b> 6,100</a></li>
+    <li><a href="#treks" data-camp="treks"><b>Camp IV</b> 5,800</a></li>
+    <li><a href="#photos" data-camp="photos"><b>Camp III</b> 5,400</a></li>
+    <li><a href="#experience" data-camp="experience"><b>Camp II</b> 4,900</a></li>
+    <li><a href="#projects" data-camp="projects"><b>Camp I</b> 4,200</a></li>
+    <li><a href="#top" data-camp="top"><b>Base</b> 3,400</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- ============ BASE CAMP: ABOUT ============ -->
+<section id="top" class="camp-section base" data-alt="3400" aria-labelledby="hero-name">
+  <div class="topo-bg" aria-hidden="true"></div>
+  <article class="win hero-win">
+    <div class="win-bar"><span class="win-title">About This Karthik</span></div>
+    <div class="win-body hero-body">
+      <div class="hero-id">
+        <svg class="hero-icon" viewBox="0 0 32 32" width="88" height="88" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="3" y="5" width="26" height="20" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+          <path d="M5 23 L11 13 L14 17 L18 10 L27 23 Z" fill="currentColor"/>
+          <path d="M18 10 L20 13 L18 14 L16 13 Z" fill="var(--paper)"/>
+          <rect x="22" y="7" width="3" height="3" fill="currentColor"/>
+          <rect x="10" y="25" width="12" height="3" fill="currentColor"/>
+          <rect x="7" y="28" width="18" height="2" fill="currentColor"/>
+        </svg>
+        <div>
+          <h1 id="hero-name">SB Karthik</h1>
+          <p class="hero-role">Embedded systems &amp; PCB design</p>
+        </div>
+      </div>
+      <p class="hero-lede">ECE undergrad at RV College of Engineering, Bengaluru. I design battery electronics for a Formula Student EV, write STM32 firmware, photograph events, and trek at altitude.</p>
+
+      <dl class="specs">
+        <div><dt>Processor</dt><dd>B.E. ECE @ RVCE, 2024–28</dd></div>
+        <div><dt>Memory</dt><dd>9.16 / 10 GPA <span class="dim">(sem III)</span></dd></div>
+        <div><dt>Startup disk</dt><dd>Formula Student EV · BMS, Chimera Racing Electric</dd></div>
+        <div><dt>Firmware</dt><dd>STM32 (Cortex-M4/M7) · CAN bus</dd></div>
+        <div><dt>Graphics</dt><dd>KiCad · Altium · LTSpice</dd></div>
+        <div><dt>Peripherals</dt><dd>Camera, trekking poles</dd></div>
+      </dl>
+
+      <!-- PLACEHOLDER: bio paragraph (owner to write) -->
+      <p class="ph" data-placeholder="bio">✎ Bio placeholder: Karthik will write 2–3 sentences here about what he is looking for and what drives him.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-default" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/08Bekfast" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ CAMP I: PROJECTS ============ -->
+<section id="projects" class="camp-section" data-alt="4200" aria-labelledby="projects-h">
+  <header class="camp">
+    <p class="camp-tag"><span aria-hidden="true">⚑</span> Camp I · 4,200 m</p>
+    <h2 id="projects-h">Projects</h2>
+  </header>
+
+  <div class="projects">
+
+    <!-- Project 1: NTC board -->
+    <article class="win project" id="ntc">
+      <div class="win-bar"><button class="shade" type="button" aria-expanded="true" aria-controls="ntc-body"><span class="sr-only">Collapse window</span></button><span class="win-title">NTC_Expansion_Board</span></div>
+      <div class="win-body project-body" id="ntc-body">
+        <figure class="media media-empty" aria-label="Photos coming soon">
+          <svg viewBox="0 0 120 70" aria-hidden="true" shape-rendering="crispEdges" class="pcb-art">
+            <rect x="4" y="4" width="112" height="62" fill="none" stroke="currentColor" stroke-width="2"/>
+            <g fill="currentColor"><rect x="14" y="14" width="22" height="22"/><rect x="48" y="20" width="10" height="10"/>
+            <rect x="10" y="50" width="4" height="8"/><rect x="18" y="50" width="4" height="8"/><rect x="26" y="50" width="4" height="8"/><rect x="34" y="50" width="4" height="8"/><rect x="42" y="50" width="4" height="8"/><rect x="50" y="50" width="4" height="8"/><rect x="58" y="50" width="4" height="8"/>
+            <rect x="74" y="12" width="34" height="14"/></g>
+            <path d="M36 25h12M58 25h16M30 36v14M53 30v20M84 26v18H62v6M98 26v24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <g fill="var(--paper)"><circle cx="20" cy="20" r="1.5"/><circle cx="96" cy="19" r="1.5"/></g>
+          </svg>
+          <figcaption class="ph-inline">✎ Board photos coming soon</figcaption>
+        </figure>
+        <div class="project-text">
+          <p class="kicker">Chimera Racing Electric · BMS · v1 May–Dec 2025 · v2 Mar–Jul 2026</p>
+          <h3>NTC Expansion Board for a Formula Student EV battery pack</h3>
+          <dl class="case">
+            <div><dt>Problem</dt><dd>A 7s12p pack segment needs its cell temperatures and cell voltages read by the pack's ADBMS battery monitor, reliably, on a moving car.</dd></div>
+            <div><dt>What I built</dt><dd><b>v1:</b> one PCB that does two jobs: 13-channel NTC temperature sensing plus fused cell-voltage tap-offs. The thermistors are scanned into the ADBMS through an analog mux with counter-based sequencing, clock and reset from an ATtiny85. I did the schematic, layout, bench bring-up and on-car testing.<br><b>v2:</b> re-architected around a per-board STM32F446 that digitises locally and streams over CAN to the ADBMS, replacing the analog mux. I authored the full schematic.</dd></div>
+            <div><dt>Hardest part</dt><dd><span class="ph-inline">✎ Karthik to add</span></dd></div>
+            <div><dt>Result</dt><dd>v1 field-tested on the car. v2 is in PCB production.</dd></div>
+          </dl>
+          <ul class="tags" aria-label="Tools"><li>KiCad</li><li>ADBMS</li><li>ATtiny85</li><li>STM32F446</li><li>CAN</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2: CAN nodes -->
+    <article class="win project" id="can">
+      <div class="win-bar"><button class="shade" type="button" aria-expanded="true" aria-controls="can-body"><span class="sr-only">Collapse window</span></button><span class="win-title">CAN_Thermal_Nodes</span></div>
+      <div class="win-body project-body" id="can-body">
+        <figure class="media media-empty" aria-label="Photos coming soon">
+          <svg viewBox="0 0 120 70" aria-hidden="true" shape-rendering="crispEdges" class="pcb-art">
+            <path d="M6 54h108M6 60h108" stroke="currentColor" stroke-width="2"/>
+            <g fill="var(--paper)" stroke="currentColor" stroke-width="2"><rect x="10" y="12" width="26" height="22"/><rect x="47" y="12" width="26" height="22"/><rect x="84" y="12" width="26" height="22"/></g>
+            <path d="M23 34v20M60 34v26M97 34v20" stroke="currentColor" stroke-width="2"/>
+            <g fill="currentColor"><rect x="16" y="18" width="6" height="10"/><circle cx="60" cy="23" r="5"/><path d="M92 18h10l-5 5 5 5H92l5-5Z"/></g>
+          </svg>
+          <figcaption class="ph-inline">✎ Rig photos coming soon</figcaption>
+        </figure>
+        <div class="project-text">
+          <p class="kicker">Team of 3 · Mar–Jun 2026</p>
+          <h3>Distributed CAN thermal-control node network</h3>
+          <dl class="case">
+            <div><dt>Problem</dt><dd>Run a closed thermal-control loop across separate microcontrollers that only talk over a shared CAN bus.</dd></div>
+            <div><dt>What I built</dt><dd>Three STM32 (Cortex-M4) nodes: one reads an NTC and broadcasts temperature, one reads a coolant-setpoint potentiometer, one drives the fan. The fan switches on above the threshold.</dd></div>
+            <div><dt>Hardest part</dt><dd><span class="ph-inline">✎ Karthik to add</span></dd></div>
+            <div><dt>Result</dt><dd>Bench validation in progress.</dd></div>
+          </dl>
+          <ul class="tags" aria-label="Tools"><li>STM32CubeMX</li><li>Cortex-M4</li><li>CAN</li><li>Closed-loop control</li></ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 3: Eddy current separator -->
+    <article class="win project wide" id="ecs">
+      <div class="win-bar"><button class="shade" type="button" aria-expanded="true" aria-controls="ecs-body"><span class="sr-only">Collapse window</span></button><span class="win-title">Eddy_Current_Separator</span></div>
+      <div class="win-body project-body" id="ecs-body">
+        <figure class="media">
+          <div class="dither"><img src="assets/img/ecs/build-1bit.png" data-full="assets/img/ecs/build.webp" width="1600" height="734" alt="The separator on the bench: aluminium-extrusion conveyor frame, chain drive, blue motor and a control box labelled 1HP VFD panel." loading="lazy" decoding="async"></div>
+          <div class="thumbs">
+            <div class="dither"><img src="assets/img/ecs/collage-1bit.png" data-full="assets/img/ecs/collage.webp" width="1000" height="1210" alt="Fabrication collage: T-nuts, circlips, extrusions, roller parts, the magnetic rotor and motor nameplates." loading="lazy" decoding="async"></div>
+            <div class="dither"><img src="assets/img/ecs/magnetic-shaft-side-bracket-1bit.png" data-full="assets/img/ecs/magnetic-shaft-side-bracket.webp" width="900" height="627" alt="Render of the magnetic-shaft side bracket." loading="lazy" decoding="async"></div>
+            <div class="dither"><img src="assets/img/ecs/magnetic-roller-shaft-flange-top-1bit.png" data-full="assets/img/ecs/magnetic-roller-shaft-flange-top.webp" width="900" height="581" alt="Render of the magnetic-roller shaft flange." loading="lazy" decoding="async"></div>
+          </div>
+        </figure>
+        <div class="project-text">
+          <p class="kicker">Nov 2024 – Jan 2025</p>
+          <h3>Miniaturised eddy current separator</h3>
+          <dl class="case">
+            <div><dt>Problem</dt><dd>Pull non-ferrous metals (aluminium, copper, brass) out of a mixed material stream, at bench scale.</dd></div>
+            <div><dt>What I built</dt><dd>A conveyor running over a high-speed permanent-magnet rotor: eddy currents induced in conductive pieces throw them clear. Aluminium-extrusion frame, two 3-phase motors, 15:1 gearbox, 1 HP VFD. A load cell (HX711) and an ultrasonic bin-level sensor feed an Arduino Uno that streams readings over HC-05 Bluetooth to an MIT App Inventor app.</dd></div>
+            <div><dt>Hardest part</dt><dd><span class="ph-inline">✎ Karthik to add</span></dd></div>
+            <div><dt>Result</dt><dd>Separated plates, rings, spheres and folded wire. Thicker copper was less consistent: more mass needs more ejection force.
+              <table class="throw">
+                <caption>Measured throw distance (≈1 cm², 1 mm samples)</caption>
+                <thead><tr><th scope="col">Metal</th><th scope="col">Range</th><th scope="col"><span class="sr-only">Chart</span></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Aluminium</th><td>1.25–1.70 m</td><td><span class="range" style="--a:1.25;--b:1.70"></span></td></tr>
+                  <tr><th scope="row">Copper</th><td>1.00–1.60 m</td><td><span class="range" style="--a:1.00;--b:1.60"></span></td></tr>
+                  <tr><th scope="row">Brass</th><td>0.90–1.50 m</td><td><span class="range" style="--a:0.90;--b:1.50"></span></td></tr>
+                </tbody>
+              </table>
+            </dd></div>
+          </dl>
+          <ul class="tags" aria-label="Tools"><li>Arduino</li><li>VFD</li><li>HX711</li><li>AutoCAD</li><li>Fusion 360</li><li>MIT App Inventor</li></ul>
+          <p class="links"><a href="https://github.com/08Bekfast/Eddy-Current-Separator" rel="noopener">Code &amp; CAD on GitHub ↗</a> <a href="https://github.com/08Bekfast/Eddy-Current-Separator/blob/main/report.pdf" rel="noopener">Project report (PDF) ↗</a></p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 4: Regulated 5 V supply -->
+    <article class="win project wide" id="rps">
+      <div class="win-bar"><button class="shade" type="button" aria-expanded="true" aria-controls="rps-body"><span class="sr-only">Collapse window</span></button><span class="win-title">RPS_5V</span></div>
+      <div class="win-body project-body" id="rps-body">
+        <figure class="media media-schematic">
+          <div class="dither"><img src="assets/img/rps/schematic-1bit.png" data-full="assets/img/rps/schematic.webp" width="1600" height="1084" alt="KiCad schematic: input protection with TVS and varistor, Schottky bridge with CLC filter, and an L7805 regulated output with LED and test point." loading="lazy" decoding="async"></div>
+        </figure>
+        <div class="project-text">
+          <p class="kicker">Analog Microelectronic Circuits · course project</p>
+          <h3>AC-to-DC regulated 5 V supply with overvoltage protection</h3>
+          <dl class="case">
+            <div><dt>Problem</dt><dd>Turn a 9–12 V AC input into a clean, protected 5 V DC rail.</dd></div>
+            <div><dt>What I built</dt><dd>TVS diode and varistor at the input, a Schottky bridge rectifier, a CLC π-filter (1000 µF, 670 µH, 100 µF), an L7805 regulator, an LED indicator and a test point. Two KiCad revisions with production files and BOM.</dd></div>
+            <div><dt>Hardest part</dt><dd><span class="ph-inline">✎ Karthik to add</span></dd></div>
+            <div><dt>Result</dt><dd>Design target from the schematic: 5.0 V ± 4 %, up to 1 A. <span class="ph-inline">✎ confirm measured figures</span></dd></div>
+          </dl>
+          <ul class="tags" aria-label="Tools"><li>KiCad</li><li>L7805</li><li>Power</li></ul>
+          <p class="links"><a href="https://github.com/08Bekfast/RPS_5V" rel="noopener">KiCad files on GitHub ↗</a> <a href="https://github.com/08Bekfast/RPS_5V/blob/main/schematic.pdf" rel="noopener">Schematic (PDF) ↗</a></p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CAMP II: EXPERIENCE ============ -->
+<section id="experience" class="camp-section" data-alt="4900" aria-labelledby="exp-h">
+  <header class="camp">
+    <p class="camp-tag"><span aria-hidden="true">⚑</span> Camp II · 4,900 m</p>
+    <h2 id="exp-h">Roles, education &amp; skills</h2>
+  </header>
+
+  <div class="exp-grid">
+    <article class="win list-win">
+      <div class="win-bar"><span class="win-title">Roles</span></div>
+      <div class="win-body">
+        <p class="list-head" aria-hidden="true"><span>Name</span><span>When</span></p>
+        <ul class="list">
+          <li>
+            <p class="row"><b>Battery Management Systems Engineer</b><span class="when">Apr 2025 – Jul 2026</span></p>
+            <p class="where">Chimera Racing Electric · Formula Bharat 2026 EV</p>
+            <p>BMS sub-team: battery electronics and sensing PCBs for the car's pack.</p>
+          </li>
+          <li>
+            <p class="row"><b>Event Photography Head</b><span class="when">Jan 2026 – now</span></p>
+            <p class="where">F/6.3 Photography Club, RVCE</p>
+            <p>Event coverage, editing workflows and media delivery.</p>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="win list-win">
+      <div class="win-bar"><span class="win-title">Education</span></div>
+      <div class="win-body">
+        <p class="list-head" aria-hidden="true"><span>Name</span><span>When</span></p>
+        <ul class="list">
+          <li>
+            <p class="row"><b>B.E. Electronics &amp; Communication</b><span class="when">2024 – 2028</span></p>
+            <p class="where">RV College of Engineering, Bengaluru · GPA 9.16/10 (sem III)</p>
+            <p>Analog Microelectronic Circuits, Signals &amp; Systems, Digital Design, Embedded Systems.</p>
+          </li>
+          <li>
+            <p class="row"><b>ICSE Class X · 95.4 %</b><span class="when">2022</span></p>
+            <p class="where">St. Joseph's Boys' High School, Bengaluru</p>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="win skills-win">
+      <div class="win-bar"><span class="win-title">Control Panels</span></div>
+      <div class="win-body skills">
+        <div>
+          <h3>PCB &amp; circuits</h3>
+          <ul class="tags"><li>KiCad</li><li>Altium Designer</li><li>LTSpice</li></ul>
+        </div>
+        <div>
+          <h3>Embedded</h3>
+          <ul class="tags"><li>STM32CubeMX</li><li>Keil</li><li>MPLAB X</li><li>STM32F4</li><li>SAM E7</li><li>CAN bus</li><li>Arduino</li></ul>
+        </div>
+        <div>
+          <h3>Signals &amp; simulation</h3>
+          <ul class="tags"><li>MATLAB</li><li>Simulink</li><li>Basic DSP</li><li>Adaptive filtering</li><li>PWM control</li></ul>
+        </div>
+        <div>
+          <h3>Mechanical &amp; apps</h3>
+          <ul class="tags"><li>AutoCAD</li><li>Fusion 360</li><li>MIT App Inventor</li></ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CAMP III: PHOTOS ============ -->
+<section id="photos" class="camp-section" data-alt="5400" aria-labelledby="photos-h">
+  <header class="camp">
+    <p class="camp-tag"><span aria-hidden="true">⚑</span> Camp III · 5,400 m</p>
+    <h2 id="photos-h">Photos</h2>
+  </header>
+  <article class="win darkroom">
+    <div class="win-bar"><span class="win-title">Darkroom</span></div>
+    <div class="win-body darkroom-body">
+      <div class="darkroom-intro">
+        <p>I head event photography at the F/6.3 Photography Club. A selection of my favourite frames lives on Flickr.</p>
+        <button class="shutter-btn" type="button" data-shutter>
+          <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 7h5l2-3h6l2 3h5v13H2Z" fill="var(--paper)" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="18" y="9" width="2" height="2" fill="currentColor"/></svg>
+          <span>Open the photo roll</span>
+        </button>
+        <p class="ph-inline gallery-note" hidden>✎ Placeholder frames: Flickr album not connected yet</p>
+      </div>
+      <ul class="contact-sheet" aria-label="Photo previews"></ul>
+    </div>
+  </article>
+</section>
+
+<!-- ============ CAMP IV: TREKS ============ -->
+<section id="treks" class="camp-section" data-alt="5800" aria-labelledby="treks-h">
+  <header class="camp">
+    <p class="camp-tag"><span aria-hidden="true">⚑</span> Camp IV · 5,800 m</p>
+    <h2 id="treks-h">Trek log</h2>
+  </header>
+  <ol class="treks" aria-label="Treks"></ol>
+  <noscript><p class="ph">Trek log needs JavaScript to load.</p></noscript>
+</section>
+
+<!-- ============ SUMMIT: CONTACT ============ -->
+<section id="contact" class="camp-section summit" data-alt="6100" aria-labelledby="contact-h">
+  <header class="camp">
+    <p class="camp-tag"><span aria-hidden="true">⚑</span> Summit · 6,100 m</p>
+    <h2 id="contact-h">Sign the summit register</h2>
+  </header>
+  <article class="win contact-win">
+    <div class="win-bar"><span class="win-title">Contact</span></div>
+    <div class="win-body">
+      <p class="contact-lede">Happy to talk about embedded systems, battery electronics and PCB design.</p>
+      <ul class="contact-list">
+        <li><span class="label">GitHub</span><a href="https://github.com/08Bekfast" rel="noopener">github.com/08Bekfast ↗</a></li>
+        <!-- PLACEHOLDER: LinkedIn URL -->
+        <li><span class="label">LinkedIn</span><span class="ph-inline">✎ link coming soon</span></li>
+        <!-- PLACEHOLDER: public email -->
+        <li><span class="label">Email</span><span class="ph-inline">✎ address coming soon</span></li>
+        <!-- PLACEHOLDER: resume PDF (copy without phone number) -->
+        <li><span class="label">Résumé</span><span class="ph-inline">✎ PDF coming soon</span></li>
+      </ul>
+    </div>
+  </article>
+  <footer class="foot">
+    <svg viewBox="0 0 16 16" width="28" height="28" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 1h2v14H3z M5 2h8v1h-1v1h1v1h-1v1h1v1H5z" fill="currentColor"/></svg>
+    <p>You made it to the top. Thanks for the climb.</p>
+    <p class="dim">© 2026 SB Karthik · Hand-built, no trackers</p>
+  </footer>
+</section>
+
+</main>
+
+<!-- ============ PHOTO LIGHTBOX ============ -->
+<dialog class="lightbox" aria-label="Photo gallery">
+  <div class="win lb-win">
+    <div class="win-bar"><button class="lb-close" type="button" title="Close (Esc)">Close<span class="sr-only"> gallery</span></button><span class="win-title lb-title">Photo roll</span></div>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">◀</button>
+      <figure class="lb-figure"><div class="lb-frame"></div><figcaption><span class="lb-caption"></span> <span class="lb-count dim"></span></figcaption></figure>
+      <button class="lb-nav lb-next" type="button" aria-label="Next photo">▶</button>
+    </div>
+  </div>
+</dialog>
+<div class="flash" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
