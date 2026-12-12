@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* ── Themes ─────────────────────────────────────────── */
+:root,
+[data-theme="paper"] {
+  --bg: #f5f4ef;
+  --surface: #eceae2;
+  --text: #161614;
+  --muted: #6e6d68;
+  --line: #dcdad0;
+  --accent: #e84a27;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #111110;
+  --surface: #1a1a18;
+  --text: #f2f1ec;
+  --muted: #8a8982;
+  --line: #272724;
+  --accent: #ff5722;
+  --accent-ink: #111110;
+  color-scheme: dark;
+}
+[data-theme="lcd"] {
+  --bg: #c6d0a7;
+  --surface: #b8c496;
+  --text: #182115;
+  --muted: #3a4934;
+  --line: #8e9b70;
+  --accent: #182115;
+  --accent-ink: #c6d0a7;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ── Base ───────────────────────────────────────────── */
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 {
+  letter-spacing: -0.03em;
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Technical metadata: indices, labels, clock */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Smooth cross-fade only while switching theme */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
+}
+
+/* LCD mode: faint pixel matrix over everything */
+[data-theme="lcd"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background-image:
+    linear-gradient(rgba(24, 33, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 33, 21, 0.045) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching * { transition: none !important; }
+}
+
+.diagram * { vector-effect: non-scaling-stroke; }

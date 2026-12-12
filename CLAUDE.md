@@ -1,9 +1,9 @@
 # Portfolio site — SB Karthik (08Bekfast.github.io)
 
-Personal portfolio served by GitHub Pages from the `main` branch of this repo
-at https://08bekfast.github.io. This file is the project's memory: every new
-Claude session on this repo reads it first. Keep the "Open items" and
-"Decisions log" sections up to date when things change.
+Personal portfolio at https://08bekfast.github.io, built from the `main`
+branch of this repo by GitHub Actions (`.github/workflows/deploy.yml`). This
+file is the project's memory: every new Claude session on this repo reads it
+first. Keep "Open items" and "Decisions log" up to date when things change.
 
 ## Who it's for
 - Owner: SB Karthik — ECE undergrad at RV College of Engineering, Bengaluru
@@ -13,54 +13,41 @@ Claude session on this repo reads it first. Keep the "Open items" and
   seconds on a phone. Who he is + best work must be clear on the first screen.
 
 ## Non-negotiables
-- **Quick to use.** Unique enough to grab attention, never so clever that an
-  impatient visitor gets annoyed. No "press any key to start" gates, no fake
-  desktop to navigate, no scroll-jacking. Normal scrolling and tapping.
-- **Not generic.** Must not look like a template or typical AI-made site.
-- **Phone first.** Test at 390px wide and at 1440px wide. Anything that relies
-  on hover needs a touch equivalent (e.g. play/reveal when scrolled into view).
-- **Fast.** Plain HTML/CSS/JS, no framework, no build step required. Target
-  under ~1s first paint on mobile data. Lazy-load images.
-- **Accessible.** Real text (not images of text), keyboard navigable, respects
-  `prefers-reduced-motion` (turn off flashes/animations), good contrast.
+- **Standard navigation.** No gimmicky controls, no scroll-jacking, no
+  gates. The impression comes from grid precision, typography, spring motion
+  and small details.
+- **Not generic.** Banned: purple/blue gradients, glowing orbs, drop-shadow
+  bento cards, emojis, "Hi I'm a passionate…" copy, bouncing scroll arrows.
+- **Phone first.** Check at 390px and 1440px. Hover effects need a touch
+  equivalent or must be optional (the project hover preview is desktop-only).
+- **Accessible.** Real text, keyboard navigable, `prefers-reduced-motion`
+  respected (MotionConfig reducedMotion="user"), good contrast in all themes.
 - **Never publish** his phone number. Email and LinkedIn: only once he
   provides them (see Open items).
 
-## Design direction: "Summit System"
-Retro Apple-ish (classic Mac OS, ~System 6/7 era: platinum grey windows,
-1-bit dithering, pixel UI font, title bars with stripes) crossed with a
-high-altitude climb. Inspiration only: **do not use** Apple's logo, Apple's
-original fonts (Chicago, Geneva) or the Mac startup chime. Use free/open
-look-alike fonts, self-hosted (e.g. from npm `@fontsource/*` packages; Google
-Fonts may be blocked by the cloud environment's network) with licences that
-allow web use. Make our own small sound effects (Web Audio), off by default
-or very subtle, with a mute toggle.
+## Design direction: "Japanese Editorial × Retro-Tech" (v2)
+- Stack: Next.js (App Router, static export `output: "export"`), Tailwind CSS
+  v4, Framer Motion, Lucide icons. Fonts self-hosted via @fontsource:
+  Plus Jakarta Sans (display/UI, headings tracked -0.03em) and IBM Plex Mono
+  (metadata: 11–12px, uppercase, 0.06em — the `meta` utility).
+- Themes (CSS variables in `app/globals.css`, switch in the top bar, saved
+  in localStorage): `paper` (default), `dark`, `lcd`. Accent `#E84A27` /
+  `#FF5722` / LCD ink.
+- Spring physics everywhere: stiffness 350, damping 28.
+- Pages: `/` (hero + project index), `/work`, `/work/[slug]` (case study),
+  `/photos` (photobook + lightbox), `/about`.
+- Floating dock (magnifies near the pointer; plain bottom bar on touch) and a
+  ⌘K / Ctrl+K command palette (projects, pages, themes, copy email).
 
-Elements:
-1. **Menu bar** fixed at top in classic-Mac style; it IS the navigation:
-   Projects · Photos · Treks · Contact. Right side shows a live altitude
-   readout (e.g. `▲ 4,200 m`) that climbs as you scroll.
-2. **The page is a climb.** Sections are camps: Base Camp (intro) → Camp I
-   (projects) → Camp II (experience/roles) → Summit (contact). A thin
-   elevation profile down the side shows scroll position.
-3. **Hero: an "About This Mac"-style window about Karthik.** Spec-sheet
-   jokes that are also real info, e.g. Processor: ECE @ RVCE · Memory: 9.16
-   GPA · Startup disk: Formula Student EV · Peripherals: camera, trekking
-   poles. Bio paragraph left as a placeholder (owner will write it).
-4. **Projects as classic-Mac windows.** Each image starts as a 1-bit dithered
-   version and resolves to full colour as it enters the viewport (pre-generate
-   the dithered versions or do it in a canvas; must stay fast). Short
-   case-study view per project: problem → what I built → hardest part →
-   result, plus links.
-5. **Photos button = camera shutter.** Click → shutter sound + white flash
-   (skipped under reduced motion) → photo gallery opens on the site
-   (lightbox, swipe on phone). Photos come from **Flickr** (owner has ~40);
-   they are embedded, not stored in this repo. Until the Flickr album is
-   provided, build the gallery against a small `photos.json`/config with
-   placeholder entries so wiring Flickr in later is a one-line change.
-6. **Trek log.** Card per trek: name, max altitude, year, photo; contour-line
-   (topographic) styling. Placeholder data until he sends the list.
-7. **One or two small easter eggs** for curious visitors, never in the way.
+## Where to edit
+- Name, status pill, email, GitHub, résumé path: `lib/site.ts`.
+- Projects and case studies: `lib/projects.ts` (currently PLACEHOLDERS — the
+  owner will supply real projects one at a time; see Content below). Each
+  project has an SVG diagram in `components/diagram.tsx`.
+- Photos: put files in `public/photos/` (≤2400px long side, JPEG/WebP,
+  ~300–500 KB) and set `"src": "/photos/<file>"` plus `width`/`height`
+  (aspect ratio) in `data/photos.json`. Empty `src` = drawn placeholder.
+- Résumé: replace `public/resume.pdf` (a copy without the phone number).
 
 ## Content
 
@@ -126,13 +113,20 @@ Elements:
 
 ## Workflow
 - Owner mostly works from his phone via Claude cloud sessions on this repo.
-- After a meaningful change: check with Playwright screenshots at 390px and
-  1440px, then commit and push to `main` (GitHub Pages deploys it). Also fine
-  to publish a private preview with the artifacts tool so he can look on his
-  phone.
-- Optimise images before committing (resize to ≤1600px wide, WebP/JPEG).
+- `npm ci && npm run dev` (port 3210) to preview; `npm run build` must pass
+  (it writes the static site to `out/`).
+- After a meaningful change: check at 390px and 1440px, then commit and push
+  to `main`; the Actions workflow builds and deploys automatically.
 
 ## Open items (owner to provide)
+- [ ] Real projects to replace the 4 placeholders in `lib/projects.ts`
+  (Camera ISP, SAME51 Ethernet, STM32 CAN node, BMS). All metrics shown are
+  made up until replaced.
+- [ ] Real photos into `public/photos/` + `data/photos.json` (decided to host
+  them in this repo rather than Flickr/Unsplash).
+- [ ] Public email: `lib/site.ts` still says hello@example.com, which is live
+  in the dock, the About page and ⌘K "Copy email".
+- [ ] Résumé: `public/resume.pdf` is a stand-in page.
 - [ ] Bio paragraph — leave a clear placeholder.
 - [ ] Flickr album link (+ a free Flickr API key, which is OK to be public).
 - [ ] LinkedIn URL; which email to show publicly.
@@ -162,3 +156,8 @@ Elements:
   Easter eggs: ▲ menu "About This Site"; clicking the altimeter; Konami
   code or typing "1bit" toggles a pure 1-bit mode.
   Placeholders are marked with ✎ (search "PLACEHOLDER" in index.html).
+- 2026-12-12: Replaced v1 with v2 "Japanese Editorial × Retro-Tech"
+  (Next.js + Tailwind + Framer Motion, static export deployed by GitHub
+  Actions). v1 (Summit System, plain HTML) is in git history at c469766.
+  Owner asked to keep placeholder projects for now. Photos to be hosted in
+  this repo instead of Flickr.
