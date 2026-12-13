@@ -1,0 +1,7 @@
+[
+  { "id": "kedarkantha", "file": "/photos/kedarkantha-dawn.jpg", "thumb": "/photos/kedarkantha-dawn-thumb.jpg", "title": "Kedarkantha summit, dawn", "location": "Uttarakhand", "altitude": 3810, "focal": "35mm", "aperture": "f/5.6", "shutter": "1/250s", "iso": 200, "date": "2025-12-21", "width": 1200, "height": 800 },
+  { "id": "hampta", "file": "/photos/hampta-noon.jpg", "thumb": "/photos/hampta-noon-thumb.jpg", "title": "Balu ka Ghera camp", "location": "Hampta Pass, Himachal", "altitude": 3810, "focal": "24mm", "aperture": "f/8", "shutter": "1/640s", "iso": 100, "date": "2025-06-09", "width": 1200, "height": 800 },
+  { "id": "rupin", "file": "/photos/rupin-lake.jpg", "thumb": "/photos/rupin-lake-thumb.jpg", "title": "Upper Waterfall lake", "location": "Rupin Pass, Himachal", "altitude": 4150, "focal": "28mm", "aperture": "f/11", "shutter": "1/320s", "iso": 100, "date": "2024-10-03", "width": 1200, "height": 800 },
+  { "id": "brahmatal", "file": "/photos/brahmatal-dusk.jpg", "thumb": "/photos/brahmatal-dusk-thumb.jpg", "title": "Ridge camp, dusk", "location": "Brahmatal, Uttarakhand", "altitude": 3734, "focal": "50mm", "aperture": "f/2.8", "shutter": "1/60s", "iso": 800, "date": "2025-01-12", "width": 1200, "height": 800 },
+  { "id": "kangyatse", "file": "/photos/kang-yatse-snow.jpg", "thumb": "/photos/kang-yatse-snow-thumb.jpg", "title": "Prayer flags below the col", "location": "Kang Yatse, Ladakh", "altitude": 4850, "focal": "35mm", "aperture": "f/2.8", "shutter": "1/2000s", "iso": 100, "date": "2024-08-17", "width": 1000, "height": 1250 }
+]

@@ -161,3 +161,12 @@ first. Keep "Open items" and "Decisions log" up to date when things change.
   Actions). v1 (Summit System, plain HTML) is in git history at c469766.
   Owner asked to keep placeholder projects for now. Photos to be hosted in
   this repo instead of Flickr.
+- 2026-12-13: Replaced v2 with v3 "Classic Mac OS desktop" (Next.js 16 +
+  Tailwind v4, static export, same GitHub Actions deploy). Source is in
+  `src/`; content lives in `src/lib/site.ts`, `src/data/projects.ts`,
+  `src/data/photos.json` + `public/photos/`, `public/resume.pdf`. Flagship
+  app is ISP_Pipeline.app (`src/lib/isp.ts`). Phones get Plain View
+  automatically. v2 is in git history at fac5757, v1 at c469766. Owner asked
+  to keep only this version as the working copy. Photos are procedural
+  placeholders (`scripts/gen-photos.py`) until real ones are added; email and
+  LinkedIn in site.ts are placeholders.
