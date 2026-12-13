@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef } from "react";
 import { appSpec, type AppId } from "./apps";
-import { play, sound } from "./sound";
+import { clickDown, clickUp, sound } from "./sound";
 
 export type Theme = "platinum" | "dark" | "paper";
 export type Win = { id: AppId; x: number; y: number; w: number; h: number; z: number; shaded: boolean };
@@ -99,8 +99,8 @@ function reducer(s: State, a: Action): State {
 
 const initial: State = {
   theme: "platinum",
-  crt: false,
-  sound: false,
+  crt: true,
+  sound: true,
   wallpaper: null,
   singleClick: false,
   windows: [],
@@ -127,7 +127,7 @@ type Ctx = State & {
 };
 
 const C = createContext<Ctx | null>(null);
-const KEY = "macos.prefs";
+const KEY = "macos.prefs.v2"; // v2: CRT + sound default on
 
 export function DesktopProvider({ children }: { children: React.ReactNode }) {
   const [s, d] = useReducer(reducer, initial);
@@ -140,6 +140,18 @@ export function DesktopProvider({ children }: { children: React.ReactNode }) {
     } catch {}
     d({ t: "init", p, w: window.innerWidth, h: window.innerHeight - 28 });
     ready.current = true;
+  }, []);
+
+  // Every mouse press/release on the page gets the mechanical click.
+  useEffect(() => {
+    const down = (e: PointerEvent) => e.isPrimary && e.button === 0 && clickDown();
+    const up = (e: PointerEvent) => e.isPrimary && e.button === 0 && clickUp();
+    window.addEventListener("pointerdown", down, true);
+    window.addEventListener("pointerup", up, true);
+    return () => {
+      window.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("pointerup", up, true);
+    };
   }, []);
 
   useEffect(() => {
@@ -156,27 +168,22 @@ export function DesktopProvider({ children }: { children: React.ReactNode }) {
   const api = useMemo(
     () => ({
       open: (id: AppId, from?: DOMRect) => {
-        play("open");
         d({ t: "open", id, from });
       },
       close: (id: AppId) => {
-        play("close");
         d({ t: "close", id });
       },
       focusWin: (id: AppId) => d({ t: "focus", id }),
       shade: (id: AppId) => {
-        play("click");
         d({ t: "shade", id });
       },
       setRect: (id: AppId, x: number, y: number, w?: number, h?: number) => d({ t: "rect", id, x, y, w, h }),
       setPrefs: (p: Partial<Prefs>) => {
         if (p.sound) sound.enabled = true;
-        play("click");
         d({ t: "prefs", p });
       },
       setPlain: (v: boolean) => d({ t: "plain", v }),
       sendToIsp: (src: string, name: string, from?: DOMRect) => {
-        play("open");
         d({ t: "isp", src, name });
         d({ t: "open", id: "isp", from });
       },

@@ -27,11 +27,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 // Apply the saved theme before first paint.
-const boot = `try{var p=JSON.parse(localStorage.getItem('macos.prefs')||'{}');var t=p.theme;if(['platinum','dark','paper'].indexOf(t)>-1)document.documentElement.dataset.theme=t;if(p.crt)document.documentElement.classList.add('crt')}catch(e){}`;
+const boot = `try{var p=JSON.parse(localStorage.getItem('macos.prefs.v2')||'{}');var t=p.theme;if(['platinum','dark','paper'].indexOf(t)>-1)document.documentElement.dataset.theme=t;document.documentElement.classList.toggle('crt',p.crt!==false)}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="platinum" suppressHydrationWarning className={`${jakarta.variable} ${plex.variable}`}>
+    <html lang="en" data-theme="platinum" suppressHydrationWarning className={`crt ${jakarta.variable} ${plex.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

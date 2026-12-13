@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { projects } from "@/data/projects";
 import type { AppId } from "@/lib/apps";
 import { site } from "@/lib/site";
-import { play } from "@/lib/sound";
 import { useDesktop, type Theme } from "@/lib/store";
 import { Mark } from "./icons";
 
@@ -100,7 +99,6 @@ export function MenuBar({ plain, small }: { plain: boolean; small: boolean }) {
               aria-expanded={open === m.key}
               onPointerDown={(e) => {
                 e.preventDefault();
-                play("click");
                 setOpen(open === m.key ? null : m.key);
               }}
               onPointerEnter={() => open && setOpen(m.key)}

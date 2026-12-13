@@ -1,30 +1,111 @@
-// Tiny synthesized UI sounds (Web Audio). Off by default; the store flips `enabled`.
+// Synthesized UI sounds (Web Audio, no sample files).
+// The mouse click is modelled as a one-button mouse microswitch: a sharp
+// contact transient, two damped plastic-shell resonances and a faint low
+// "body" thump; the release is shorter, higher and quieter than the press.
 let ctx: AudioContext | null = null;
-export const sound = { enabled: false };
+let buffers: { down: AudioBuffer; up: AudioBuffer } | null = null;
+export const sound = { enabled: true };
 
-type Kind = "click" | "open" | "close" | "error" | "eat";
+type Mode = { len: number; noise: number; noiseTau: number; modes: [freq: number, amp: number, tau: number][] };
+
+const DOWN: Mode = {
+  len: 0.035,
+  noise: 0.9,
+  noiseTau: 0.0005,
+  modes: [
+    [2750, 0.55, 0.0032],
+    [5400, 0.3, 0.0016],
+    [1250, 0.18, 0.005],
+    [170, 0.22, 0.009],
+  ],
+};
+const UP: Mode = {
+  len: 0.025,
+  noise: 0.6,
+  noiseTau: 0.0004,
+  modes: [
+    [3300, 0.4, 0.0024],
+    [6100, 0.22, 0.0012],
+    [210, 0.1, 0.006],
+  ],
+};
+
+function render(c: AudioContext, m: Mode) {
+  const sr = c.sampleRate;
+  const n = Math.ceil(m.len * sr);
+  const buf = c.createBuffer(1, n, sr);
+  const out = buf.getChannelData(0);
+  let peak = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr;
+    // ~0.3 ms attack so the transient doesn't read as a digital tick
+    const atk = Math.min(1, t / 0.0003);
+    let v = (Math.random() * 2 - 1) * m.noise * Math.exp(-t / m.noiseTau);
+    for (const [f, a, tau] of m.modes) v += a * Math.sin(2 * Math.PI * f * t) * Math.exp(-t / tau);
+    out[i] = v * atk;
+    peak = Math.max(peak, Math.abs(out[i]));
+  }
+  for (let i = 0; i < n; i++) out[i] /= peak;
+  return buf;
+}
+
+function audio() {
+  if (typeof window === "undefined") return null;
+  ctx ??= new AudioContext();
+  if (ctx.state === "suspended") void ctx.resume();
+  buffers ??= { down: render(ctx, DOWN), up: render(ctx, UP) };
+  return ctx;
+}
+
+function shoot(buf: AudioBuffer, gain: number) {
+  const c = ctx!;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.playbackRate.value = 0.96 + Math.random() * 0.08; // no two clicks identical
+  const g = c.createGain();
+  g.gain.value = gain * (0.9 + Math.random() * 0.2);
+  // small-speaker colour: roll off the extreme lows and highs
+  const hp = c.createBiquadFilter();
+  hp.type = "highpass";
+  hp.frequency.value = 120;
+  const lp = c.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 9000;
+  src.connect(hp).connect(lp).connect(g).connect(c.destination);
+  src.start();
+}
+
+/** Mouse button pressed / released. */
+export function clickDown() {
+  if (!sound.enabled) return;
+  try {
+    if (audio()) shoot(buffers!.down, 0.32);
+  } catch {}
+}
+export function clickUp() {
+  if (!sound.enabled) return;
+  try {
+    if (audio()) shoot(buffers!.up, 0.2);
+  } catch {}
+}
+
+type Kind = "error" | "eat";
 
 export function play(kind: Kind) {
-  if (!sound.enabled || typeof window === "undefined") return;
+  if (!sound.enabled) return;
   try {
-    ctx ??= new AudioContext();
-    const t = ctx.currentTime;
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    const spec: Record<Kind, [OscillatorType, number, number, number]> = {
-      click: ["square", 1800, 1800, 0.018],
-      open: ["triangle", 520, 880, 0.07],
-      close: ["triangle", 700, 380, 0.06],
-      error: ["square", 220, 180, 0.12],
-      eat: ["square", 980, 1300, 0.04],
-    };
-    const [type, f0, f1, dur] = spec[kind];
-    o.type = type;
+    const c = audio();
+    if (!c) return;
+    const t = c.currentTime;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    const [f0, f1, dur] = kind === "error" ? [220, 180, 0.12] : [980, 1300, 0.04];
+    o.type = "square";
     o.frequency.setValueAtTime(f0, t);
     o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    g.gain.setValueAtTime(kind === "click" ? 0.025 : 0.05, t);
+    g.gain.setValueAtTime(0.04, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(ctx.destination);
+    o.connect(g).connect(c.destination);
     o.start(t);
     o.stop(t + dur + 0.01);
   } catch {}
