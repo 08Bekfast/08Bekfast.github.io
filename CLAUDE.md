@@ -119,9 +119,8 @@ first. Keep "Open items" and "Decisions log" up to date when things change.
   to `main`; the Actions workflow builds and deploys automatically.
 
 ## Open items (owner to provide)
-- [ ] Real projects to replace the 4 placeholders in `lib/projects.ts`
-  (Camera ISP, SAME51 Ethernet, STM32 CAN node, BMS). All metrics shown are
-  made up until replaced.
+- [ ] Confirm repo links and details of the 4 projects in
+  `src/data/projects.ts` (they are real; links aren't public yet).
 - [ ] Real photos into `public/photos/` + `data/photos.json` (decided to host
   them in this repo rather than Flickr/Unsplash).
 - [ ] Public email: `lib/site.ts` still says hello@example.com, which is live
@@ -172,6 +171,8 @@ first. Keep "Open items" and "Decisions log" up to date when things change.
   LinkedIn in site.ts are placeholders.
 - 2026-12-22: Owner wants to KEEP the v3 classic Mac desktop and build on it,
   plus a short "sit down and log in" motion intro (camera goes into the
-  screen). Plan and phases in `docs/HANDOFF-v4.md`. Phase 0 first: the four
-  projects in `src/data/projects.ts` are invented placeholders whose repo links
-  don't exist; replace them with the real projects listed above.
+  screen). Plan and phases in `docs/HANDOFF-v4.md`.
+- 2026-12-22: CORRECTION: the four projects in `src/data/projects.ts` (Camera
+  ISP, BMS, SAME51 Ethernet, STM32 CAN node) are the owner's real projects.
+  Never remove or replace them without asking. Their repo links aren't
+  publicly reachable yet (private or renamed?): ask him.

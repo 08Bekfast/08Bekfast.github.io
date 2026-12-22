@@ -12,40 +12,28 @@ into the screen. Work through the phases in order; ship each phase on its own
 - Desktop: menu bar, draggable windows, Finder ("Projects"), ReadMe.txt,
   ISP_Pipeline.app, Photos.app, Terminal.app, Resume.pdf, Control_Panel.app,
   Snake.app. Phones (<768px) get Plain View, a scrolling page.
-- **Credibility problems on the live site (fix in Phase 0):**
-  - All four projects in `src/data/projects.ts` are invented placeholders
-    (Camera ISP, 16S BQ76952 BMS, SAME51 Ethernet driver, STM32 CAN node) with
-    made-up specs and "debug stories". Their repo links
-    (`08Bekfast/camera-isp`, `bms`, `same51-gmac`, `stm32-can-node`) do not
-    exist publicly (checked 2026-12-22 with `git ls-remote`).
-  - ISP_Pipeline.app, the "flagship", demonstrates a project the owner has
-    not done.
-  - `src/data/photos.json` gives procedurally generated images real trek
-    names, dates, altitudes and EXIF (Kedarkantha, Hampta, Rupin, Brahmatal,
-    Kang Yatse). Unknown whether he did these treks.
-  - `src/lib/site.ts`: email `you@example.com` and a placeholder LinkedIn URL are
-    live links. `public/resume.pdf` is a stand-in.
-  - The role line mentions "Digital RTL" and the toolchain lists Verilator,
-    which only the invented ISP project supports.
+- The four projects in `src/data/projects.ts` (Camera ISP, BMS, SAME51
+  Ethernet driver, STM32 CAN node) are the OWNER'S REAL PROJECTS. Do not remove
+  or replace them. (An earlier version of this file wrongly called them
+  invented because the file's header comment says "PLACEHOLDERS"; the owner
+  corrected this on 2026-12-22.) Their repo links are not publicly reachable:
+  ask the owner whether the repos are private or renamed. Ask him to confirm
+  the specs and debug notes, since the header comment marks them as
+  placeholders. Then remove that header comment.
+- The other projects in CLAUDE.md (NTC board, CAN thermal nodes, eddy current
+  separator, RPS_5V) are also his: ask whether to ADD them alongside.
+- `src/lib/site.ts`: email and LinkedIn are placeholders that are live links.
 - Sound and CRT default to ON (`src/lib/store.tsx`, prefs key `macos.prefs.v2`).
 
-## Phase 0: make it true (before any new features)
-1. Replace `projects.ts` with the four real projects from CLAUDE.md → Content
-   (NTC Expansion Board, CAN Thermal-Control Nodes, Eddy Current Separator,
-   RPS_5V). Keep the type but change fields to fit: problem, what I built,
-   hardest part (placeholder "to add" until the owner writes it), result,
-   links. Only real repo links (Eddy-Current-Separator, RPS_5V).
-2. Media: copy and compress from the public repos (the v1 commit `c469766`
-   already has `assets/img/ecs/*.webp` and `assets/img/rps/schematic.webp`
-   that can be reused via `git show c469766:<path>`).
-3. Ask the owner whether ISP_Pipeline.app stays as a clearly labelled toy
-   ("photo toy, not a project") or goes. Do not keep it as the flagship.
-4. Photos: either real photos, or neutral placeholders with no place names,
-   dates or EXIF. Ask him which treks he has actually done.
-5. Remove the live placeholder email/LinkedIn links (hide until provided).
-   Hide Resume.pdf until a real one (without his phone number) exists.
-6. Sound default OFF (CLAUDE.md non-negotiable); bump the prefs key so old
-   visitors reset. CRT: keep, but lighter on Plain View / small screens.
+## Phase 0: tidy content (ask the owner first, never delete his projects)
+1. Keep all four existing projects and ISP_Pipeline.app. Confirm repo links
+   and details with the owner.
+2. Ask whether to add the NTC board, CAN thermal nodes, eddy current separator
+   and RPS_5V (images in git history at `c469766:assets/img/ecs/*.webp` and
+   `c469766:assets/img/rps/schematic.webp`).
+3. Ask whether the photo captions (trek names, dates, EXIF) are accurate.
+4. Hide placeholder email/LinkedIn links until provided.
+5. Sound default OFF (CLAUDE.md); bump the prefs key so old visitors reset.
 
 ## Phase 1: the intro, "sit down and log in" (the new thing)
 Reference: portfolios where the camera flies into a CRT on a desk (Henry
@@ -82,8 +70,7 @@ Heffernan's is the best known). Ours stays 2.5D and light.
   scanlines; Put Back restores).
 
 ## Phase 3: a small working app per real project (replaces the ISP idea)
-Same spirit as ISP_Pipeline, but each one is about work he actually did and
-uses real numbers:
+Same spirit as ISP_Pipeline (which stays), for the other projects, using real numbers:
 - **Thermistor.app** (NTC board): drag a cell temperature; shows NTC
   resistance (Beta equation, state the Beta used), the 13-channel mux scan
   stepping, and the value the ADBMS would read. Toggle v1 (analog mux) vs v2
@@ -115,6 +102,6 @@ uses real numbers:
 - Do not lead with an app demo on phones.
 
 ## Owner inputs still needed
-Real project photos (NTC board, CAN rig), the "hardest part" for each project,
-which treks he has done (name, max altitude, year, photo), public email,
-LinkedIn, résumé PDF without phone number, decision on ISP_Pipeline.app.
+Repo links for the four existing projects, whether to add the other four,
+project photos, which treks/photo captions are accurate, public email,
+LinkedIn, résumé PDF without phone number.
