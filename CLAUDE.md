@@ -170,3 +170,8 @@ first. Keep "Open items" and "Decisions log" up to date when things change.
   to keep only this version as the working copy. Photos are procedural
   placeholders (`scripts/gen-photos.py`) until real ones are added; email and
   LinkedIn in site.ts are placeholders.
+- 2026-12-22: Owner wants to KEEP the v3 classic Mac desktop and build on it,
+  plus a short "sit down and log in" motion intro (camera goes into the
+  screen). Plan and phases in `docs/HANDOFF-v4.md`. Phase 0 first: the four
+  projects in `src/data/projects.ts` are invented placeholders whose repo links
+  don't exist; replace them with the real projects listed above.
