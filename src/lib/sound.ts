@@ -110,3 +110,42 @@ export function play(kind: Kind) {
     o.stop(t + dur + 0.01);
   } catch {}
 }
+
+/**
+ * Sounds for the intro film. Browsers block audio until the visitor has
+ * interacted, so on a first visit the film is silent; on a replay it isn't.
+ */
+export function foley(kind: "step" | "sit" | "power" | "off") {
+  if (!sound.enabled || typeof navigator === "undefined" || !navigator.userActivation?.hasBeenActive) return;
+  try {
+    const c = audio();
+    if (!c) return;
+    const t = c.currentTime;
+    const thump = (f0: number, f1: number, dur: number, gain: number, type: OscillatorType = "sine", at = t) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f0, at);
+      o.frequency.exponentialRampToValueAtTime(f1, at + dur);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(gain, at + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(g).connect(c.destination);
+      o.start(at);
+      o.stop(at + dur + 0.02);
+    };
+    if (kind === "step") thump(105 + Math.random() * 20, 55, 0.11, 0.12);
+    if (kind === "sit") {
+      thump(90, 45, 0.2, 0.16);
+      thump(420, 310, 0.16, 0.012, "sawtooth", t + 0.08);
+    }
+    if (kind === "power") {
+      shoot(buffers!.down, 0.45);
+      thump(120, 42, 0.5, 0.2); // degauss
+      thump(100, 98, 1.1, 0.03, "triangle", t + 0.05);
+    }
+    if (kind === "off") {
+      shoot(buffers!.down, 0.4);
+      thump(900, 60, 0.35, 0.05);
+    }
+  } catch {}
+}

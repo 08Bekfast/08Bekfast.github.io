@@ -23,11 +23,21 @@ const plex = localFont({
 export const metadata: Metadata = {
   title: `${site.name} — ECE · Embedded & RTL`,
   description: site.role,
+  metadataBase: new URL("https://08bekfast.github.io"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: site.name,
+    description: "I design boards and write the firmware and RTL that run on them.",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Someone at a desk in front of a beige computer, lit by a lamp" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 // Apply the saved theme before first paint.
-const boot = `try{var p=JSON.parse(localStorage.getItem('macos.prefs.v2')||'{}');var t=p.theme;if(['platinum','dark','paper'].indexOf(t)>-1)document.documentElement.dataset.theme=t;document.documentElement.classList.toggle('crt',p.crt!==false)}catch(e){}`;
+const boot = `try{var p=JSON.parse(localStorage.getItem('macos.prefs.v2')||'{}');var t=p.theme;if(['platinum','dark','paper'].indexOf(t)>-1)document.documentElement.dataset.theme=t;document.documentElement.classList.toggle('crt',p.crt!==false)}catch(e){}try{if(!localStorage.getItem('macos.intro')&&!location.hash&&innerWidth>767&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var r=document.documentElement;r.setAttribute('data-intro','');setTimeout(function(){r.removeAttribute('data-intro')},6000)}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

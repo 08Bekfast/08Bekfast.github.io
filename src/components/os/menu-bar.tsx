@@ -3,7 +3,7 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "@/data/projects";
-import type { AppId } from "@/lib/apps";
+import { INSTRUMENT, type AppId } from "@/lib/apps";
 import { site } from "@/lib/site";
 import { useDesktop, type Theme } from "@/lib/store";
 import { Mark } from "./icons";
@@ -39,7 +39,15 @@ export function MenuBar({ plain, small }: { plain: boolean; small: boolean }) {
     };
   }, [open]);
 
-  const go = (id: AppId) => () => (plain ? document.getElementById(`plain-${id.replace("project:", "")}`)?.scrollIntoView() : d.open(id));
+  /** In Plain View, jump to the matching section; anything only the desktop has opens there. */
+  const go = (id: AppId) => () => {
+    if (!plain) return d.open(id);
+    const slug = Object.keys(INSTRUMENT).find((s) => INSTRUMENT[s].id === id);
+    const at = document.getElementById(`plain-${id === "isp" ? "pipeline" : (slug ?? id.replace("project:", ""))}`);
+    if (at) return at.scrollIntoView();
+    d.setPlain(false);
+    d.open(id);
+  };
   const theme = (t: Theme) => () => d.setPrefs({ theme: t });
 
   const menus: { key: string; label: React.ReactNode; items: Item[] }[] = [
@@ -51,7 +59,13 @@ export function MenuBar({ plain, small }: { plain: boolean; small: boolean }) {
           <span className="whitespace-nowrap font-bold max-sm:hidden">{site.name}</span>
         </span>
       ),
-      items: [{ label: "About This Desktop", run: go("readme") }, "sep", { label: "Control Panel…", run: go("control") }, { label: "Terminal", run: go("terminal") }],
+      items: [
+        { label: "About This Karthik", run: go("about") },
+        ...(small ? [] : [{ label: "ReadMe", run: go("readme") } as Item]),
+        "sep",
+        { label: "Control Panel…", run: go("control") },
+        ...(small ? [] : [{ label: "Terminal", run: go("terminal") } as Item]),
+      ],
     },
     {
       key: "projects",
@@ -63,6 +77,11 @@ export function MenuBar({ plain, small }: { plain: boolean; small: boolean }) {
       label: "Apps",
       items: [
         { label: "ISP_Pipeline.app", run: go("isp") },
+        { label: "Pack_Monitor.app", run: go("pack") },
+        { label: "CAN_Scope.app", run: go("canbus") },
+        { label: "DMA_Ring.app", run: go("ring") },
+        { label: "Pixel_Stream.app", run: go("stream") },
+        "sep",
         { label: "Photos.app", run: go("photos") },
         { label: "Terminal.app", run: go("terminal") },
         { label: "Snake.app", run: go("snake") },
@@ -86,8 +105,17 @@ export function MenuBar({ plain, small }: { plain: boolean; small: boolean }) {
         ...(plain ? [] : [{ label: "Clean Up Windows", run: d.cleanup } as Item]),
       ],
     },
+    {
+      key: "special",
+      label: "Special",
+      items: [
+        { label: "Replay Intro", run: () => (window.scrollTo(0, 0), d.setPower("intro")) },
+        "sep",
+        { label: "Shut Down", run: () => d.setPower("off") },
+      ],
+    },
   ];
-  const visible = small ? menus.filter((m) => m.key !== "projects" && m.key !== "apps") : menus;
+  const visible = small ? menus.filter((m) => m.key !== "projects" && m.key !== "apps" && m.key !== "special") : menus;
 
   return (
     <div ref={bar} className="fixed inset-x-0 top-0 z-[5000] flex h-[28px] select-none items-center whitespace-nowrap border-b border-line bg-chrome px-2 text-[13px] text-ink">

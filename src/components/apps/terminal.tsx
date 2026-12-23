@@ -22,6 +22,11 @@ const ASCII = [
 
 const OPEN: Record<string, AppId> = {
   isp: "isp",
+  about: "about",
+  pack: "pack",
+  can: "canbus",
+  ring: "ring",
+  stream: "stream",
   photos: "photos",
   projects: "projects",
   resume: "resume",
@@ -62,7 +67,10 @@ export function Terminal({ active }: { active: boolean }) {
             "help                 this list",
             "neofetch             system summary",
             "ls                   list projects and apps",
-            "open <app>           isp | photos | projects | resume | snake | control",
+            "open <app>           isp | pack | can | ring | stream | photos | projects",
+            "                     resume | control | snake | about",
+            "cat <project>        isp | bms | same51 | can | rps",
+            "reboot · shutdown    power",
             "theme <name>         platinum | dark | paper",
             "crt <on|off>         scanline overlay",
             "whoami · date · clear",
@@ -91,7 +99,8 @@ export function Terminal({ active }: { active: boolean }) {
           [
             "Projects/",
             ...projects.map((p) => `  ${p.file.padEnd(26)}${p.stack}`),
-            "ISP_Pipeline.app   Photos.app   Terminal.app",
+            "ISP_Pipeline.app   Pack_Monitor.app   CAN_Scope.app",
+            "DMA_Ring.app   Pixel_Stream.app   Photos.app",
             "Resume.pdf   Control_Panel.app   Snake.app",
           ].join("\n"),
         );
@@ -99,7 +108,7 @@ export function Terminal({ active }: { active: boolean }) {
       case "open": {
         const a = (args[0] || "").toLowerCase().replace(/\.app$|\.pdf$/, "");
         const id = OPEN[a] ?? (projects.find((p) => p.slug === a || p.file.toLowerCase() === a) ? (`project:${projects.find((p) => p.slug === a || p.file.toLowerCase() === a)!.slug}` as AppId) : undefined);
-        if (!id) say(`open: ${args[0] ?? ""}: no such app. Try: ${Object.keys(OPEN).slice(0, 6).join(", ")}`, "err");
+        if (!id) say(`open: ${args[0] ?? ""}: no such app. Try: ${Object.keys(OPEN).join(", ")}`, "err");
         else {
           d.open(id);
           say(`opened ${id}`);
@@ -119,6 +128,18 @@ export function Terminal({ active }: { active: boolean }) {
           d.setPrefs({ crt: args[0] === "on" });
           say(`crt ${args[0]}`);
         } else say("usage: crt <on|off>", "err");
+        break;
+      case "cat": {
+        const p = projects.find((x) => x.slug === args[0] || x.file.toLowerCase() === args[0]?.toLowerCase());
+        if (!p) say("usage: cat <isp|bms|same51|can>", "err");
+        else say([p.title, p.stack, "", p.overview, ...(p.debug ? ["", `Symptom  ${p.debug.symptom}`, `Cause    ${p.debug.cause}`, `Fix      ${p.debug.fix}`] : [])].join("\n"));
+        break;
+      }
+      case "reboot":
+        d.setPower("intro");
+        break;
+      case "shutdown":
+        d.setPower("off");
         break;
       case "whoami":
         say(`${site.name} · ${site.role}`);

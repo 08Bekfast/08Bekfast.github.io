@@ -10,7 +10,7 @@ export function ResumeActions() {
       <a className="btn btn-default" href={site.resume} download>
         Download PDF
       </a>
-      <button
+      {site.email && <button
         className="btn"
         onClick={() =>
           navigator.clipboard?.writeText(site.email).then(() => {
@@ -20,7 +20,7 @@ export function ResumeActions() {
         }
       >
         <span className="inline-block min-w-[70px] text-center">{copied ? "Copied" : "Copy Email"}</span>
-      </button>
+      </button>}
     </>
   );
 }

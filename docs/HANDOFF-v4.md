@@ -1,5 +1,7 @@
 # Handoff: v4 "Sit down and log in" (classic Mac desktop, upgraded)
 
+> Status 2026-12-23: intro, About window, instruments, Shut Down and RPS_5V are done and live. See the decisions log in CLAUDE.md. Still open: real photos, treks, fact-checking project text.
+
 Written 2026-12-22 for the next Claude session. Read CLAUDE.md first, then this.
 The owner wants to **keep the classic Mac OS desktop (v3)** and build on it, and
 add a short motion intro: someone sits down at a computer and the camera goes

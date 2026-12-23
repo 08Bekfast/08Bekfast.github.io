@@ -9,11 +9,14 @@ export type Win = { id: AppId; x: number; y: number; w: number; h: number; z: nu
 export type IspInput = { src: string; name: string; nonce: number };
 export type Zoom = { from: DOMRect; to: { x: number; y: number; w: number; h: number }; key: number };
 
+export type Power = "on" | "intro" | "off";
+
 type Prefs = { theme: Theme; crt: boolean; sound: boolean; wallpaper: string | null; singleClick: boolean };
 type State = Prefs & {
   windows: Win[];
   focus: AppId | null;
   topZ: number;
+  power: Power;
   plain: boolean; // user's Plain View toggle (small screens are always plain)
   isp: IspInput | null;
   zoom: Zoom | null;
@@ -28,16 +31,17 @@ type Action =
   | { t: "rect"; id: AppId; x: number; y: number; w?: number; h?: number }
   | { t: "prefs"; p: Partial<Prefs> }
   | { t: "plain"; v: boolean }
+  | { t: "power"; v: Power }
   | { t: "isp"; src: string; name: string }
   | { t: "desk"; w: number; h: number }
   | { t: "cleanup" }
   | { t: "init"; p: Partial<Prefs>; w: number; h: number };
 
-const ICON_COL = 112; // keep windows clear of the icon column on the right
+const ICON_COL = 208; // keep windows clear of the two icon columns on the right
 
 function place(id: AppId, s: State): Win {
   const spec = appSpec(id);
-  const W = s.desk.w - ICON_COL, H = s.desk.h;
+  const W = s.desk.w - (s.desk.w > 1100 ? ICON_COL : 0), H = s.desk.h;
   const w = Math.min(spec.w, Math.max(spec.minW, W - 24));
   const h = Math.min(spec.h, Math.max(spec.minH, H - 24));
   const n = s.windows.length;
@@ -50,10 +54,16 @@ function reducer(s: State, a: Action): State {
   switch (a.t) {
     case "init": {
       const base = { ...s, ...a.p, desk: { w: a.w, h: a.h } };
-      // Welcome state: Projects folder + ReadMe.
-      const projects = { ...place("projects", base), x: 28, y: 28, z: 1 };
-      const readme = { ...place("readme", { ...base, windows: [projects] }), x: Math.min(620, a.w - ICON_COL - 400), y: 64, z: 2 };
-      return { ...base, windows: [projects, readme], focus: "readme", topZ: 2 };
+      // Welcome state: who this is, with the Projects folder behind it.
+      const about = place("about", base);
+      const projects = place("projects", base);
+      const free = a.w - ICON_COL;
+      const total = about.w + projects.w - 60;
+      const x0 = Math.max(16, Math.round((free - total) / 2));
+      const y0 = Math.max(16, Math.round((a.h - about.h) / 2.6));
+      const ab = { ...about, x: x0, y: y0, z: 2 };
+      const pr = { ...projects, x: Math.min(x0 + about.w - 60, a.w - projects.w - 16), y: Math.min(y0 + 64, a.h - projects.h - 16), z: 1 };
+      return { ...base, windows: [pr, ab], focus: "about", topZ: 2 };
     }
     case "desk":
       return { ...s, desk: { w: a.w, h: a.h } };
@@ -81,6 +91,8 @@ function reducer(s: State, a: Action): State {
       return { ...s, windows: s.windows.map((w) => (w.id === a.id ? { ...w, x: a.x, y: a.y, w: a.w ?? w.w, h: a.h ?? w.h } : w)) };
     case "prefs":
       return { ...s, ...a.p };
+    case "power":
+      return { ...s, power: a.v };
     case "plain":
       return { ...s, plain: a.v };
     case "isp":
@@ -106,6 +118,7 @@ const initial: State = {
   windows: [],
   focus: null,
   topZ: 0,
+  power: "on",
   plain: false,
   isp: null,
   zoom: null,
@@ -120,6 +133,7 @@ type Ctx = State & {
   setRect: (id: AppId, x: number, y: number, w?: number, h?: number) => void;
   setPrefs: (p: Partial<Prefs>) => void;
   setPlain: (v: boolean) => void;
+  setPower: (v: Power) => void;
   sendToIsp: (src: string, name: string, from?: DOMRect) => void;
   cleanup: () => void;
   setDesk: (w: number, h: number) => void;
@@ -183,6 +197,7 @@ export function DesktopProvider({ children }: { children: React.ReactNode }) {
         d({ t: "prefs", p });
       },
       setPlain: (v: boolean) => d({ t: "plain", v }),
+      setPower: (v: Power) => d({ t: "power", v }),
       sendToIsp: (src: string, name: string, from?: DOMRect) => {
         d({ t: "isp", src, name });
         d({ t: "open", id: "isp", from });

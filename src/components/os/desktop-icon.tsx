@@ -43,7 +43,7 @@ export function DesktopIcon({ id, label, selected, onSelect }: { id: AppId; labe
       <span
         className={`max-w-full px-1 text-center text-[11px] font-semibold leading-tight ${
           selected ? "bg-accent text-accent-ink" : "bg-chrome/85 text-ink"
-        } ${isp ? "underline decoration-accent decoration-2 underline-offset-2" : ""}`}
+        } ${isp ? "" : ""}`}
       >
         {label.replace(/_/g, "_\u200b").replace(/\.(app|pdf)$/, "\u200b.$1")}
       </span>

@@ -176,3 +176,16 @@ first. Keep "Open items" and "Decisions log" up to date when things change.
   ISP, BMS, SAME51 Ethernet, STM32 CAN node) are the owner's real projects.
   Never remove or replace them without asking. Their repo links aren't
   publicly reachable yet (private or renamed?): ask him.
+- 2026-12-23: Deployed the v4 pass: three.js intro film
+  (`src/components/intro/`, first desktop visit only, skippable, Special ›
+  Replay Intro), four simulated instruments (Pack_Monitor, CAN_Scope,
+  DMA_Ring, Pixel_Stream), About This Karthik window, Shut Down, deep links
+  (`/#bms`), share image. Departs from HANDOFF-v4 on purpose: real 3D rather
+  than 2.5D, about 7 s, and sound + CRT stay ON because the owner asked for them.
+- 2026-12-23: Owner decisions. RPS_5V added, using only figures from its public
+  repo and schematic. The NTC board IS the BMS project and the CAN thermal nodes
+  ARE the CAN project: do not add them separately. Project specs and debugging
+  notes are still drafts; the owner will fact-check them one project at a time,
+  starting with the ISP. Until then leave the text as it is. The owner will
+  supply real hardware material for the CAN board.
+- Email and LinkedIn are empty in `src/lib/site.ts` (hidden) until supplied.

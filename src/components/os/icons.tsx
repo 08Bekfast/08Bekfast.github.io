@@ -121,6 +121,72 @@ function Doc() {
   );
 }
 
+function Pack() {
+  return (
+    <g {...S}>
+      <rect x="3" y="7" width="26" height="20" fill="#d6d4cd" stroke={ink} />
+      <rect x="7" y="4" width="5" height="3" fill="#b84a2e" stroke={ink} />
+      <rect x="20" y="4" width="5" height="3" fill="#2a2a2a" stroke={ink} />
+      {[14, 18, 11, 16, 13].map((h, i) => (
+        <rect key={i} x={6 + i * 4} y={25 - h} width="3" height={h} fill={i === 1 ? "#b84a2e" : "#3f7d58"} />
+      ))}
+    </g>
+  );
+}
+function Can() {
+  return (
+    <g {...S}>
+      <rect x="3" y="5" width="26" height="22" fill="#141414" stroke={ink} />
+      <path d="M5 13h4v-4h3v4h5v-4h5v4h5" stroke="#e8c46a" fill="none" />
+      <path d="M5 18h4v4h3v-4h5v4h5v-4h5" stroke="#6fb3c9" fill="none" />
+    </g>
+  );
+}
+function Ring() {
+  return (
+    <g {...S}>
+      <rect x="3" y="3" width="26" height="26" fill={paper} stroke={ink} />
+      {[[14, 5], [20, 8], [23, 14], [20, 20], [14, 23], [8, 20], [5, 14], [8, 8]].map(([x, y], i) => (
+        <rect key={i} x={x} y={y} width="4" height="4" fill={i < 3 ? "#b84a2e" : "#336699"} stroke={ink} strokeWidth="0.5" />
+      ))}
+    </g>
+  );
+}
+function Stream() {
+  return (
+    <g {...S}>
+      <rect x="3" y="5" width="26" height="22" fill={paper} stroke={ink} />
+      <path d="M5 11h3V8h3v3h3V8h3v3h3V8h3v3h3" stroke={ink} fill="none" />
+      <path d="M5 17h5v-3h11v3h6" stroke="#336699" fill="none" />
+      {["#d2463a", "#3fa34d", "#d2463a", "#3fa34d", "#d2463a"].map((c, i) => (
+        <rect key={i} x={6 + i * 4} y="21" width="3" height="3" fill={c} />
+      ))}
+    </g>
+  );
+}
+function Supply() {
+  return (
+    <g {...S}>
+      <rect x="2" y="15" width="28" height="12" fill="#3f6b4c" stroke={ink} />
+      <rect x="20" y="4" width="8" height="5" fill="#d6d4cd" stroke={ink} />
+      <rect x="20" y="9" width="8" height="9" fill="#2a2a2a" stroke={ink} />
+      <rect x="11" y="9" width="6" height="10" fill="#3a6ec8" stroke={ink} />
+      <rect x="5" y="19" width="4" height="4" fill="#d2463a" />
+      <path d="M21 21v2M24 21v2M27 21v2" stroke="#e8c46a" />
+    </g>
+  );
+}
+function Me() {
+  return (
+    <g {...S}>
+      <rect x="4" y="4" width="24" height="24" fill="#8fb3d9" stroke={ink} />
+      <rect x="11" y="9" width="10" height="11" fill="#9a6a49" />
+      <path d="M10 8h12v5h-1v-2H11v2h-1z" fill="#17120e" />
+      <path d="M6 28v-5h4v-2h12v2h4v5z" fill="#a9603c" />
+    </g>
+  );
+}
+
 export function AppIcon({ id, size = 32 }: { id: AppId; size?: number }) {
   const body =
     id === "projects" ? <Folder /> :
@@ -130,7 +196,13 @@ export function AppIcon({ id, size = 32 }: { id: AppId; size?: number }) {
     id === "resume" ? <Pdf /> :
     id === "control" ? <Control /> :
     id === "snake" ? <Snake /> :
-    id === "readme" ? <Text /> : <Doc />;
+    id === "readme" ? <Text /> :
+    id === "about" ? <Me /> :
+    id === "pack" ? <Pack /> :
+    id === "canbus" ? <Can /> :
+    id === "ring" ? <Ring /> :
+    id === "stream" ? <Stream /> :
+    id === "project:rps" ? <Supply /> : <Doc />;
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
       {body}
@@ -138,15 +210,15 @@ export function AppIcon({ id, size = 32 }: { id: AppId; size?: number }) {
   );
 }
 
-/** Menu-bar mark: a 2×2 RGGB Bayer cell. */
+/** Menu-bar mark: a 4×4 patch of RGGB Bayer mosaic. */
 export function Mark() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden style={{ shapeRendering: "crispEdges" }}>
-      <rect x="0.5" y="0.5" width="13" height="13" fill="none" stroke="var(--ink)" />
-      <rect x="2" y="2" width="4.5" height="4.5" fill="#d2463a" />
-      <rect x="7.5" y="2" width="4.5" height="4.5" fill="#3fa34d" />
-      <rect x="2" y="7.5" width="4.5" height="4.5" fill="#3fa34d" />
-      <rect x="7.5" y="7.5" width="4.5" height="4.5" fill="#3a6ec8" />
+      <rect width="14" height="14" fill="#141414" />
+      {Array.from({ length: 16 }, (_, i) => {
+        const x = i % 4, y = i >> 2;
+        return <rect key={i} x={1 + x * 3} y={1 + y * 3} width="3" height="3" fill={y % 2 ? (x % 2 ? "#3a6ec8" : "#3fa34d") : x % 2 ? "#3fa34d" : "#d2463a"} />;
+      })}
     </svg>
   );
 }

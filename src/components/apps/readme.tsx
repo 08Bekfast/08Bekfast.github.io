@@ -13,6 +13,9 @@ FLAGSHIP  ISP_Pipeline.app: a Bayer camera
           pipeline running on real pixels.
           Drag a photo from Photos.app onto it,
           or drop your own .jpg/.png.
+LIVE      Pack_Monitor, CAN_Scope, DMA_Ring,
+          Pixel_Stream: working models.
+          Simulated, not logged data.
 SHELL     Terminal.app, type 'help'
 PLAIN     View › Plain View for a normal page
 

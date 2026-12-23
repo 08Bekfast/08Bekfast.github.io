@@ -2,8 +2,28 @@
 
 import { BlockDiagram } from "@/components/block-diagram";
 import { PcbViewer } from "@/components/pcb-viewer";
-import { LoopCanvas } from "@/components/previews/loop-canvas";
+import { CanBus } from "@/components/instruments/can-bus";
+import { DmaRing } from "@/components/instruments/dma-ring";
+import { PackMonitor } from "@/components/instruments/pack-monitor";
+import { PixelStream } from "@/components/instruments/pixel-stream";
 import type { Project } from "@/data/projects";
+
+const HEADING: Partial<Record<Project["preview"], string>> = {
+  isp: "Watch pixels cross the pipeline",
+  bms: "Run the pack",
+  eth: "Run the receive ring",
+  can: "Put two nodes on the bus",
+};
+
+function Instrument({ kind }: { kind: Project["preview"] }) {
+  switch (kind) {
+    case "isp": return <PixelStream />;
+    case "bms": return <PackMonitor />;
+    case "eth": return <DmaRing />;
+    case "can": return <CanBus />;
+    default: return null;
+  }
+}
 
 /** Shared by project windows and Plain View. */
 export function ProjectBody({ p, onLaunchIsp }: { p: Project; onLaunchIsp?: (el: HTMLElement) => void }) {
@@ -21,7 +41,7 @@ export function ProjectBody({ p, onLaunchIsp }: { p: Project; onLaunchIsp?: (el:
               ["Target", p.target],
               ["Interface", p.iface],
               ["Language", p.language],
-              ["Repo", <a key="r" className="underline decoration-ink-2 underline-offset-2 hover:text-accent" href={p.repo} target="_blank" rel="noopener noreferrer">{p.repo.replace("https://github.com/", "")} ↗</a>],
+              ["Repo", !p.repo ? "Not public yet" : <a key="r" className="underline decoration-ink-2 underline-offset-2 hover:text-accent" href={p.repo} target="_blank" rel="noopener noreferrer">{p.repo.replace("https://github.com/", "")} ↗</a>],
             ] as [string, React.ReactNode][]
           ).map(([k, v]) => (
             <tr key={k} className="border-b border-line-soft last:border-b-0">
@@ -41,22 +61,30 @@ export function ProjectBody({ p, onLaunchIsp }: { p: Project; onLaunchIsp?: (el:
         </div>
       )}
 
-      {p.special === "pcb" ? (
-        <PcbViewer kicad={p.pcb?.kicad} glb={p.pcb?.glb} />
-      ) : (
-        <figure>
-          <div className="relative aspect-[16/10] overflow-hidden border border-line bg-[#151515]">
-            {p.video ? (
-              <video src={p.video} muted loop playsInline autoPlay className="absolute inset-0 h-full w-full object-cover" />
-            ) : (
-              <div className="absolute inset-0">
-                <LoopCanvas kind={p.preview} label={`${p.title} capture`} />
-              </div>
-            )}
-          </div>
-          <figcaption className="mt-1 font-mono text-[10.5px] text-ink-2">{p.video ? "Capture" : "Capture slot · placeholder animation until a clip is set in projects.ts"}</figcaption>
-        </figure>
+      {p.video && (
+        <video src={p.video} muted loop playsInline autoPlay className="aspect-[16/10] w-full border border-line object-cover" />
       )}
+
+      {p.images?.map((im) => (
+        <figure key={im.src}>
+          <a href={im.src} target="_blank" rel="noopener noreferrer" title="Open full size">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={im.src} width={im.w} height={im.h} alt={im.alt} loading="lazy" className="h-auto w-full border border-line" />
+          </a>
+          <figcaption className="mt-1.5 text-[12px] text-ink-2">{im.caption}</figcaption>
+        </figure>
+      ))}
+
+      {HEADING[p.preview] && (
+        <section>
+          <h2 className="mb-2 text-[13px] font-bold">{HEADING[p.preview]}</h2>
+          <div className="border border-line">
+            <Instrument kind={p.preview} />
+          </div>
+        </section>
+      )}
+
+      {p.special === "pcb" && <PcbViewer kicad={p.pcb?.kicad} glb={p.pcb?.glb} />}
 
       <section>
         <h2 className="mb-1 text-[13px] font-bold">Overview</h2>
@@ -70,6 +98,7 @@ export function ProjectBody({ p, onLaunchIsp }: { p: Project; onLaunchIsp?: (el:
         </div>
       </section>
 
+      {p.debug && (
       <section className="border border-line bg-chrome p-3">
         <h2 className="text-[13px] font-bold">Debugging Note</h2>
         <dl className="mt-2 grid gap-2 text-[12.5px] leading-relaxed">
@@ -90,6 +119,7 @@ export function ProjectBody({ p, onLaunchIsp }: { p: Project; onLaunchIsp?: (el:
           ))}
         </dl>
       </section>
+      )}
     </div>
   );
 }

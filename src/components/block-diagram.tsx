@@ -1,7 +1,7 @@
 /** Minimal two-row system block diagram: top row firmware, bottom row hardware. */
 type Block = { name: string; sub?: string; accent?: boolean };
 
-export type DiagramKind = "isp" | "bms" | "eth" | "can";
+export type DiagramKind = "isp" | "bms" | "eth" | "can" | "rps";
 export const diagrams: Record<DiagramKind, { rows: { label: string; items: Block[] }[] }> = {
   isp: {
     rows: [
@@ -19,6 +19,12 @@ export const diagrams: Record<DiagramKind, { rows: { label: string; items: Block
     rows: [
       { label: "Firmware", items: [{ name: "Application", sub: "UDP telemetry" }, { name: "lwIP netif", sub: "zero-copy pbufs" }, { name: "GMAC driver", sub: "16 RX / 8 TX desc", accent: true }] },
       { label: "Hardware", items: [{ name: "GMAC + DMA", sub: "ATSAME51" }, { name: "RMII", sub: "50 MHz ref clk" }, { name: "KSZ8081 PHY", sub: "100BASE-TX" }] },
+    ],
+  },
+  rps: {
+    rows: [
+      { label: "AC side", items: [{ name: "AC input", sub: "9–12 VAC" }, { name: "TVS + MOV", sub: "surge clamp", accent: true }, { name: "Bridge", sub: "4 × Schottky" }] },
+      { label: "DC side", items: [{ name: "CLC filter", sub: "1000µ 670µ 100µ" }, { name: "L7805", sub: "linear regulator" }, { name: "5 V out", sub: "LED, test header" }] },
     ],
   },
   can: {
